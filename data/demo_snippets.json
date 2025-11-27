@@ -1,0 +1,18 @@
+{
+    "task": "Summarize research from provided snippets.",
+    "snippets": [
+      {
+        "title": "Large Language Models Training Efficiency",
+        "body": "Recent studies show that mixture-of-experts architectures reduce compute by 40% while maintaining performance. This approach enables scaling without proportional increases in compute cost, allowing more lightweight deployments of large models."
+      },
+      {
+        "title": "Synthetic Data Scaling Laws",
+        "body": "Synthetic datasets produced via LLMs can accelerate training, reduce dependency on human-created datasets, and support rapid iteration. However, quality controls are essential to avoid knowledge drift and model hallucination contamination at scale."
+      },
+      {
+        "title": "Multi-Agent Collaboration",
+        "body": "Agents coordinating through shared memory and role assignment outperform isolated agents in reasoning accuracy, task completion and retrieval-augmented workflows. Research highlights that self-correcting agent loops consistently lead to better responses."
+      }
+    ]
+  }
+  

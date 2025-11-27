@@ -1,0 +1,8 @@
+openai
+PyPDF2
+pandas
+requests
+beautifulsoup4
+pdfminer.six
+tqdm
+ruamel.yaml

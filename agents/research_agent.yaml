@@ -1,0 +1,36 @@
+name: research-summarizer-agent
+description: |
+  Takes a topic or uploaded documents, performs web/document retrieval, synthesizes a structured research summary,
+  and generates actionable outputs (email, report, checklist) with citations.
+version: 1.0
+entrypoint: research_agent.py
+memory:
+  type: ephemeral
+  retain_steps: true
+tools:
+  - name: web_search
+    module: tools.web_search:WebSearchTool
+  - name: doc_extractor
+    module: tools.pdf_extract:PDFExtractTool
+  - name: text_cleaner
+    module: tools.text_cleaner:TextCleanerTool
+  - name: summarizer
+    module: tools.summarizer:SummarizerTool
+  - name: action_writer
+    module: tools.action_writer:ActionWriterTool
+  - name: citation_manager
+    module: tools.citation: CitationManagerTool
+policies:
+  - allow_tool_calling: true
+workflow:
+  - step: plan_research
+  - step: gather_sources
+  - step: extract_text
+  - step: synthesize
+  - step: generate_actions
+  - step: finalize_with_citations
+outputs:
+  - structured_summary.json
+  - report.md
+  - executive_email.md
+  - checklist.json
